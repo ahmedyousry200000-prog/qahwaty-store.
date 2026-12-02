@@ -623,3 +623,95 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); b
   .btn { padding: 8px 12px; font-size: 0.85rem; }
   .product-card .thumb { aspect-ratio: 1/1; }
 }
+/* ==========================================================
+   Coffee Corner Side Drawer (Restored)
+   ========================================================== */
+.coffee-corner-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 24px rgba(139, 77, 46, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.coffee-corner-toggle:hover { transform: translateY(-3px); background: var(--primary-dark); }
+.coffee-corner-toggle svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.coffee-corner-toggle-label { display: none; }
+
+.coffee-corner-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(20,13,9,.42);
+  backdrop-filter: blur(3px);
+  opacity: 0; transition: opacity .28s ease;
+}
+.coffee-corner-backdrop.is-visible { opacity: 1; }
+
+.coffee-corner-drawer {
+  position: fixed; z-index: 101; top: 0; right: 0;
+  width: min(410px, 92vw); height: 100dvh; padding: 28px;
+  display: flex; flex-direction: column;
+  background: #fbf5ec; color: #2b1b12;
+  box-shadow: -18px 0 50px rgba(33,22,16,.18);
+  transform: translateX(105%); visibility: hidden;
+  transition: transform .32s cubic-bezier(.2,.7,.2,1), visibility .32s;
+  overflow-y: auto;
+}
+.coffee-corner-drawer.is-open { transform: translateX(0); visibility: visible; }
+
+.coffee-corner-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 18px; padding-bottom: 26px; border-bottom: 1px solid #e7d9c9;
+}
+.coffee-corner-brand { display: flex; align-items: center; gap: 13px; }
+.coffee-corner-mark {
+  display: grid; place-items: center;
+  width: 46px; height: 46px; aspect-ratio: 1;
+  border-radius: 15px; background: #ead8c6; font-size: 1.45rem;
+}
+.coffee-corner-brand > div > span { color: #9a7651; font-size: .62rem; font-weight: 800; letter-spacing: .16em; }
+.coffee-corner-brand h2 { margin-top: 3px; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; }
+.coffee-corner-close {
+  display: grid; place-items: center;
+  width: 38px; height: 38px; aspect-ratio: 1;
+  border: 1px solid #e5d7c7; border-radius: 50%;
+  background: transparent; color: #4a3021; font-size: 1.55rem; cursor: pointer;
+}
+.coffee-corner-feature {
+  margin-top: 28px; padding: 25px; border-radius: 18px;
+  background: linear-gradient(145deg, #3b261b, #211610); color: #fff6e9;
+}
+.coffee-corner-kicker { display: block; color: #c5a078; font-size: .63rem; font-weight: 800; letter-spacing: .15em; }
+.coffee-corner-feature p { margin: 17px 0 22px; font-family: Georgia, serif; font-size: 1.65rem; line-height: 1.35; }
+.coffee-corner-beans { color: #d8b779; font-size: 1.2rem; }
+.coffee-corner-links { margin-top: 32px; }
+.coffee-corner-links > a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0; border-bottom: 1px solid #e7d9c9;
+  color: #39251a; font-size: .95rem; font-weight: 700;
+}
+.coffee-corner-links > a span { color: #a77c42; transition: transform .2s ease; }
+.coffee-corner-links > a:hover span { transform: translate(3px,-3px); }
+.coffee-corner-bottom {
+  margin-top: auto; padding-top: 28px;
+  color: #9a7651; font-family: Georgia, serif; font-size: .95rem;
+  font-style: italic; text-align: center; letter-spacing: .08em;
+}
+body.coffee-corner-open { overflow: hidden; }
+
+@media (max-width: 640px) {
+  .coffee-corner-toggle { right: 14px; bottom: 16px; width: 48px; height: 48px; }
+  .coffee-corner-drawer { padding: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coffee-corner-toggle, .coffee-corner-backdrop, .coffee-corner-drawer { transition: none; }
+}
