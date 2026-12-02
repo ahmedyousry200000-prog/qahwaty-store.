@@ -602,9 +602,24 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); b
   .video-label { top: 20px; left: 20px; }
   .video-duration { bottom: 20px; left: 20px; }
   .section-intro { max-width: none; }
-  .moments-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; gap: 10px; }
-  .moment-large { grid-column: span 2; grid-row: auto; aspect-ratio: 3 / 4; }
-  .moment-large img { aspect-ratio: 3 / 4; }
+   .moments-grid { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+  }
+  .moment-card { 
+    width: 100%; 
+    aspect-ratio: 16 / 9; 
+    height: auto; 
+  }
+  .moment-large { 
+    aspect-ratio: 4 / 3; 
+  }
+  .moment-card img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+  }
   .moment-card figcaption { bottom: 15px; left: 15px; }
   .moment-card figcaption strong { font-size: 1.25rem; }
   .moment-card figcaption span { font-size: .53rem; }
